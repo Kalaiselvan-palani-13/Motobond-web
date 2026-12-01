@@ -8,6 +8,19 @@ const Roll = require("./models/Roll");
 const History = require("./models/History");
 const { computeCut, hasMoreThanTwoDecimals, computeStatus } = require("./utils/rules");
 
+// Log unexpected failures instead of letting the process crash silently
+// or print a raw Node stack trace with no context. This is what was
+// showing up as "lots of errors in the logs" during the demo — a bad
+// request body or a dropped Mongo connection previously surfaced as an
+// HTML error page or an unhandled rejection instead of a clean message.
+process.on("unhandledRejection", (reason) => {
+  console.error("Unhandled promise rejection:", reason);
+});
+
+process.on("uncaughtException", (error) => {
+  console.error("Uncaught exception:", error);
+});
+
 const app = express();
 
 // If CLIENT_ORIGIN is set (production), only that origin is allowed.
@@ -23,6 +36,17 @@ app.use(
   )
 );
 app.use(express.json());
+
+// If the client sends malformed JSON, express.json() throws a SyntaxError
+// that would otherwise fall through to Express's default HTML error page
+// (a full stack trace dumped to the browser and to the server console).
+// Catch it here and return a small, clean JSON error instead.
+app.use((err, req, res, next) => {
+  if (err instanceof SyntaxError && err.status === 400 && "body" in err) {
+    return res.status(400).json({ message: "Request body is not valid JSON" });
+  }
+  next(err);
+});
 
 const products = [
   { id: "MB-1001", sku: "AMT-001", name: "Automotive Masking Tape", width: "24 mm", initial: 120, length: 70 },
@@ -420,6 +444,24 @@ app.get("/api/history", async (req, res) => {
   }
 });
 
+// Catch-all for any route that doesn't match one of the routes above
+// (e.g. a typo'd URL or an old client hitting a removed endpoint).
+// Without this, Express returns an HTML "Cannot GET/POST ..." page,
+// which is inconsistent with every other response the API returns.
+app.use((req, res) => {
+  res.status(404).json({ message: `Route not found: ${req.method} ${req.originalUrl}` });
+});
+
+// Final safety net: catches any error thrown or passed to next() inside a
+// route handler that wasn't already caught by that handler's own try/catch.
+// Must be defined last and must take 4 arguments for Express to treat it
+// as an error handler. This stops an unexpected error from ever reaching
+// the client as a raw HTML stack trace.
+app.use((err, req, res, next) => {
+  console.error("Unhandled request error:", err);
+  res.status(500).json({ message: "Something went wrong on the server" });
+});
+
 // Add initial sample inventory only if database is empty
 async function seedInventory() {
   const count = await Roll.countDocuments();
@@ -457,6 +499,22 @@ if (!mongoUri) {
   );
   process.exit(1);
 }
+
+// Log connection-state changes instead of letting Mongoose emit raw
+// "error" events that Node prints as unhandled. A dropped connection
+// (e.g. laptop sleep, Wi-Fi drop, Atlas pause) now shows one clear line
+// instead of a wall of stack traces, and auto-reconnect is logged too.
+mongoose.connection.on("error", (error) => {
+  console.error("MongoDB connection error:", error.message);
+});
+
+mongoose.connection.on("disconnected", () => {
+  console.warn("MongoDB disconnected. Mongoose will try to reconnect automatically.");
+});
+
+mongoose.connection.on("reconnected", () => {
+  console.log("MongoDB reconnected.");
+});
 
 mongoose.connect(mongoUri)
   .then(async () => {

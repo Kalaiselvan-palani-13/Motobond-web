@@ -1,7 +1,14 @@
+/* All Google Fonts used anywhere in the app are imported once, here, at
+   the very top of the first CSS file that loads. CSS requires @import
+   rules to come before any other rule; when each component CSS file
+   (App.css, EmployeeDashboard.css) declared its own @import, Vite's
+   production build concatenated them in a way that put some imports
+   after other files' rules, which triggered a "must precede all rules"
+   build warning. Consolidating to a single shared import avoids that
+   and also avoids downloading the same Google Fonts family twice. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 @import "tailwindcss";
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 * {
   box-sizing: border-box;

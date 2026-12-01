@@ -1,5 +1,5 @@
 
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   LayoutDashboard, Package, PackagePlus, Scissors, History,
   Archive, Search, Bell, Menu, X, ArrowUpRight, AlertTriangle,
@@ -81,8 +81,11 @@ export default function EmployeeDashboard() {
     window.setTimeout(() => setNotice(''), 2800)
   }
 
-  // Load active rolls, archived rolls and history
-  async function loadData() {
+  // Load active rolls, archived rolls and history.
+  // useCallback keeps loadData a stable reference so the mount effect
+  // below can list it as a dependency without re-running on every render
+  // (satisfies react-hooks/exhaustive-deps).
+  const loadData = useCallback(async () => {
     try {
       const [rollsResponse, historyResponse, archivedResponse] =
         await Promise.all([
@@ -112,11 +115,11 @@ export default function EmployeeDashboard() {
     } finally {
       setLoading(false)
     }
-  }
+  }, [])
 
   useEffect(() => {
     loadData()
-  }, [])
+  }, [loadData])
 
   const totalRolls = rolls.length
 
@@ -895,21 +898,28 @@ export default function EmployeeDashboard() {
           <div className="mb-search">
             <Search size={18} />
             <input
+              id="inventorySearch"
+              name="inventorySearch"
               value={search}
               onChange={e => {
                 setSearch(e.target.value)
                 setRollPage(1)
               }}
               placeholder="Search roll ID, product or code..."
+              aria-label="Search roll ID, product or code"
+              autoComplete="off"
             />
           </div>
 
           <select
+            id="inventoryStatusFilter"
+            name="inventoryStatusFilter"
             value={filter}
             onChange={e => {
               setFilter(e.target.value)
               setRollPage(1)
             }}
+            aria-label="Filter rolls by status"
           >
             <option>All</option>
             <option>Available</option>
@@ -1021,6 +1031,8 @@ export default function EmployeeDashboard() {
             <label>
               Product
               <select
+                id="addStockProductId"
+                name="productId"
                 value={stockForm.productId}
                 onChange={e =>
                   setStockForm({
@@ -1040,6 +1052,8 @@ export default function EmployeeDashboard() {
             <label>
               Number of rolls
               <input
+                id="addStockQuantity"
+                name="quantity"
                 type="number"
                 min="1"
                 value={stockForm.quantity}
@@ -1056,6 +1070,8 @@ export default function EmployeeDashboard() {
             <label>
               Length per roll (metres)
               <input
+                id="addStockLength"
+                name="length"
                 type="number"
                 min="1"
                 step="0.01"
@@ -1073,6 +1089,8 @@ export default function EmployeeDashboard() {
             <label>
               Vendor name
               <input
+                id="addStockVendor"
+                name="vendor"
                 value={stockForm.vendor}
                 onChange={e =>
                   setStockForm({
@@ -1081,12 +1099,15 @@ export default function EmployeeDashboard() {
                   })
                 }
                 placeholder="Enter vendor name"
+                autoComplete="off"
               />
             </label>
 
             <label>
               Purchase reference
               <input
+                id="addStockPurchaseRef"
+                name="purchaseRef"
                 value={stockForm.purchaseRef}
                 onChange={e =>
                   setStockForm({
@@ -1095,6 +1116,7 @@ export default function EmployeeDashboard() {
                   })
                 }
                 placeholder="Enter PO number"
+                autoComplete="off"
               />
             </label>
           </div>
@@ -1130,6 +1152,8 @@ export default function EmployeeDashboard() {
             <label className="mb-full-field">
               Select roll
               <select
+                id="cutRollId"
+                name="rollId"
                 value={cutForm.rollId}
                 onChange={e =>
                   setCutForm({
@@ -1157,6 +1181,8 @@ export default function EmployeeDashboard() {
             <label>
               Cut length (metres)
               <input
+                id="cutLength"
+                name="cutLength"
                 type="number"
                 min="0.01"
                 step="0.01"

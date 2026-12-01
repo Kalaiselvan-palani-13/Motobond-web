@@ -68,11 +68,14 @@ export default function Login() {
         </div>
 
         <form onSubmit={handleLogin}>
-          <label>Username</label>
+          <label htmlFor="login-username">Username</label>
           <div className="login-input">
             <User size={19} />
             <input
+              id="login-username"
+              name="username"
               type="text"
+              autoComplete="username"
               placeholder="Enter your username"
               value={username}
               onChange={e => setUsername(e.target.value)}
@@ -80,11 +83,14 @@ export default function Login() {
             />
           </div>
 
-          <label>Password</label>
+          <label htmlFor="login-password">Password</label>
           <div className="login-input">
             <LockKeyhole size={19} />
             <input
+              id="login-password"
+              name="password"
               type="password"
+              autoComplete="current-password"
               placeholder="Enter your password"
               value={password}
               onChange={e => setPassword(e.target.value)}

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   LayoutDashboard, Boxes, Package, Warehouse, History, Users,
   AlertTriangle, CheckCircle2, Ruler, Menu, X, ChevronRight,
@@ -45,7 +45,10 @@ export default function AdminDashboard() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [search, setSearch] = useState('')
 
-  async function loadData() {
+  // useCallback keeps loadData a stable reference across renders so the
+  // mount effect below can safely declare it as a dependency (satisfies
+  // react-hooks/exhaustive-deps without re-running on every render).
+  const loadData = useCallback(async () => {
     try {
       const [rollsRes, historyRes] = await Promise.all([
         fetch(`${API_URL}/rolls`),
@@ -63,9 +66,18 @@ export default function AdminDashboard() {
     } finally {
       setLoading(false)
     }
-  }
+  }, [])
 
-  useEffect(() => { loadData() }, [])
+  // This is the standard "fetch data when the component mounts" pattern.
+  // The newer react-hooks/set-state-in-effect rule flags any effect whose
+  // called function eventually calls setState, even though loadData is a
+  // stable useCallback and this only runs once on mount — not a render
+  // loop. Disabling intentionally rather than restructuring to a data
+  // library (React Query, SWR) which is out of scope for this project.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    loadData()
+  }, [loadData])
 
   const totals = useMemo(() => {
     const totalRolls = rolls.length

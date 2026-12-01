@@ -1,5 +1,5 @@
-
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+/* Font import lives in index.css (loaded globally, once) — see comment
+   there for why duplicating this @import per-file caused a build warning. */
 
 :root {
   font-family: 'DM Sans', sans-serif;

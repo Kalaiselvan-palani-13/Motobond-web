@@ -1,0 +1,6 @@
+{
+  "watch": ["server.js", "models", "utils"],
+  "ext": "js,json",
+  "ignore": ["node_modules", "test", "*.test.js", "diag.js"],
+  "delay": "500"
+}
