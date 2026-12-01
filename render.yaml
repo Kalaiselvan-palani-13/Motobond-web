@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: motobond-industries-api
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: PORT
+        value: 5000
+      - key: MONGO_URI
+        sync: false
+      - key: EMPLOYEE_USERNAME
+        sync: false
+      - key: EMPLOYEE_PASSWORD
+        sync: false
+      - key: CLIENT_ORIGIN
+        sync: false

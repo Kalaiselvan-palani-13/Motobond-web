@@ -9,7 +9,9 @@ import {
 import { motion } from 'framer-motion'
 import './EmployeeDashboard.css'
 
-const API_URL = 'http://localhost:5000/api'
+const API_URL = `${(
+  import.meta.env.VITE_API_URL || 'http://localhost:5000'
+).replace(/\/$/, '')}/api`
 
 const products = [
   { id: 'MB-1001', sku: 'AMT-001', name: 'Automotive Masking Tape', width: '24 mm', color: '#e9a23b' },

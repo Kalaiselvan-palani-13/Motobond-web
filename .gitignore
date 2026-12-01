@@ -1,0 +1,100 @@
+# Dependencies and generated output
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+build/
+coverage/
+.vite/
+.turbo/
+
+# Local configuration, secrets and agent state
+.env
+.env.*
+!.env.example
+*.local
+*.secret
+*.secrets
+*.credentials
+credentials*.json
+secrets*.json
+service-account*.json
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+
+# IDE, editor and AI-agent metadata
+.vscode/
+.idea/
+.agent/
+.agent*
+.slingshot/
+.slingshot*
+.cursor/
+.windsurf/
+.claude/
+.continue/
+.aider*
+.mcp.json
+*.code-workspace
+
+# OS and temporary files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Logs and local reports
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+reports/
+
+# Local databases, exports and backups
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.bak
+*.backup
+*.pid
+
+# Potentially PII-bearing local documents and data exports
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.docx
+*.pdf
+exports/
+export/
+backups/
+backup/
+uploads/
+
+# Mailboxes, email exports and notification payloads
+*.eml
+*.msg
+*.mbox
+*.pst
+*.ost
+mail/
+mails/
+emails/
+email/
+notifications/
+
+# Test artifacts and local screenshots
+playwright-report/
+test-results/
+screenshots/
+artifacts/

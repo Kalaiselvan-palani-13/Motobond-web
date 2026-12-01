@@ -9,6 +9,7 @@ import {
 import { useState } from 'react'
 import Login from './Login'
 import EmployeeDashboard from './employee/EmployeeDashboard'
+import AdminDashboard from './admin/AdminDashboard'
 import './App.css'
 
 const products = [
@@ -69,7 +70,7 @@ function HomePage() {
         </nav>
 
         <Link className="nav-cta" to="/login">
-          Employee Login <ArrowUpRight size={16} />
+          Employee / Admin Login <ArrowUpRight size={16} />
         </Link>
       </header>
 
@@ -217,6 +218,15 @@ function ProtectedDashboard() {
   return loggedIn ? <EmployeeDashboard /> : <Navigate to="/login" replace />
 }
 
+function ProtectedAdmin() {
+  // Reuses the same employee login/session flag as the Admin Portal, since
+  // there is only one login endpoint and one credential pair in this build
+  // (server/server.js POST /api/login). A separate admin role/credential
+  // would require its own backend check — noted as a follow-up.
+  const loggedIn = sessionStorage.getItem('employeeLoggedIn') === 'true'
+  return loggedIn ? <AdminDashboard /> : <Navigate to="/login" replace />
+}
+
 function App() {
   return (
     <BrowserRouter>
@@ -224,6 +234,7 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/login" element={<Login />} />
         <Route path="/employee" element={<ProtectedDashboard />} />
+        <Route path="/admin" element={<ProtectedAdmin />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

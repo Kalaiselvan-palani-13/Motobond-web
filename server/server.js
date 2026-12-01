@@ -6,10 +6,22 @@ require("dotenv").config();
 
 const Roll = require("./models/Roll");
 const History = require("./models/History");
+const { computeCut, hasMoreThanTwoDecimals, computeStatus } = require("./utils/rules");
 
 const app = express();
 
-app.use(cors());
+// If CLIENT_ORIGIN is set (production), only that origin is allowed.
+// If it is not set (local development), all origins are allowed so the
+// existing local workflow keeps working unchanged.
+const allowedOrigin = process.env.CLIENT_ORIGIN;
+
+app.use(
+  cors(
+    allowedOrigin
+      ? { origin: allowedOrigin.split(",").map(o => o.trim()) }
+      : undefined
+  )
+);
 app.use(express.json());
 
 const products = [
@@ -21,6 +33,12 @@ const products = [
 
 app.get("/", (req, res) => {
   res.send("Motobond Industries API is running");
+});
+
+// JSON health check used by deployment platforms (e.g. Render) and by
+// the client to detect whether the backend is awake.
+app.get("/api/health", (req, res) => {
+  res.json({ status: "ok" });
 });
 
 // Employee login
@@ -250,6 +268,12 @@ app.post("/api/rolls/bulk", async (req, res) => {
       });
     }
 
+    if (hasMoreThanTwoDecimals(Number(length))) {
+      return res.status(400).json({
+        message: "Roll length cannot have more than 2 decimal places"
+      });
+    }
+
     const existing = await Roll.countDocuments({ productId });
 
     const newRolls = Array.from(
@@ -282,57 +306,76 @@ app.post("/api/rolls/bulk", async (req, res) => {
 });
 
 // Cut tape
+//
+// The pre-check below (computeCut) exists only to return a clear,
+// friendly error message. The actual safety guarantee against two
+// employees cutting the same roll at the same time comes from the
+// guarded, atomic findOneAndUpdate further down: MongoDB only applies
+// the update if remainingLength is still >= length at write time, so
+// a stale read can never push a roll below zero (DECISIONS.md §2).
 app.put("/api/rolls/:rollId/cut", async (req, res) => {
   try {
     const length = Number(req.body.length);
 
-    const roll = await Roll.findOne({
+    const existing = await Roll.findOne({
       rollId: req.params.rollId,
       archived: { $ne: true }
     });
 
-    if (!roll) {
+    if (!existing) {
       return res.status(404).json({ message: "Roll not found" });
     }
 
     if (
-      !Number.isFinite(length) ||
-      length <= 0 ||
-      length > roll.remainingLength
-    ) {
-      return res.status(400).json({
-        message: "Invalid cutting length"
-      });
-    }
-
-    if (
-      roll.status === "Damaged" ||
-      roll.status === "Finished"
+      existing.status === "Damaged" ||
+      existing.status === "Finished"
     ) {
       return res.status(400).json({
         message: "This roll cannot be cut"
       });
     }
 
-    roll.remainingLength = Number(
-      (roll.remainingLength - length).toFixed(2)
+    const precheck = computeCut({
+      remainingLength: existing.remainingLength,
+      cutLength: length
+    });
+
+    if (!precheck.ok) {
+      return res.status(400).json({ message: precheck.message });
+    }
+
+    // Atomic guard: MongoDB only applies this update if remainingLength is
+    // still >= length at write time. If another request already cut the
+    // roll in between our pre-check and this write, the filter no longer
+    // matches, findOneAndUpdate returns null, and we report a 409 instead
+    // of silently producing a negative remaining length.
+    const updated = await Roll.findOneAndUpdate(
+      {
+        rollId: req.params.rollId,
+        archived: { $ne: true },
+        remainingLength: { $gte: length }
+      },
+      { $inc: { remainingLength: -length } },
+      { new: true }
     );
 
-    roll.status = roll.remainingLength <= 0
-      ? "Finished"
-      : roll.remainingLength <= 15
-        ? "Low Stock"
-        : "Available";
+    if (!updated) {
+      return res.status(409).json({
+        message: "This roll changed since it was loaded \u2013 refresh and try again"
+      });
+    }
 
-    await roll.save();
+    updated.remainingLength = Number(updated.remainingLength.toFixed(2));
+    updated.status = computeStatus({ remainingLength: updated.remainingLength });
+    await updated.save();
 
     await History.create({
       action: "Tape Cut",
-      details: `${length} m cut from ${roll.rollId}`,
-      rollId: roll.rollId
+      details: `${length} m cut from ${updated.rollId}`,
+      rollId: updated.rollId
     });
 
-    res.json(roll);
+    res.json(updated);
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
@@ -402,7 +445,20 @@ async function seedInventory() {
   console.log("Initial inventory created successfully");
 }
 
-mongoose.connect(process.env.MONGO_URI)
+// Accept either MONGO_URI or MONGODB_URI so this works with both the
+// variable name already used in this file and the name referenced in
+// DEPLOYMENT.md.
+const mongoUri = process.env.MONGO_URI || process.env.MONGODB_URI;
+
+if (!mongoUri) {
+  console.error(
+    "Missing MONGO_URI (or MONGODB_URI) environment variable. " +
+    "Copy server/.env.example to server/.env and set your connection string."
+  );
+  process.exit(1);
+}
+
+mongoose.connect(mongoUri)
   .then(async () => {
     console.log("MongoDB connected successfully");
 
@@ -416,4 +472,5 @@ mongoose.connect(process.env.MONGO_URI)
   })
   .catch(error => {
     console.error("MongoDB connection failed:", error.message);
+    process.exit(1);
   });

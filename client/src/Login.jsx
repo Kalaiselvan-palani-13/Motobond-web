@@ -17,8 +17,12 @@ export default function Login() {
     setError('')
     setLoading(true)
 
+    const apiUrl = `${(
+      import.meta.env.VITE_API_URL || 'http://localhost:5000'
+    ).replace(/\/$/, '')}/api`
+
     try {
-      const response = await fetch('http://localhost:5000/api/login', {
+      const response = await fetch(`${apiUrl}/login`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
