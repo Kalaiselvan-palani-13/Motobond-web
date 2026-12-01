@@ -214,17 +214,17 @@ function HomePage() {
 }
 
 function ProtectedDashboard() {
-  const loggedIn = sessionStorage.getItem('employeeLoggedIn') === 'true'
-  return loggedIn ? <EmployeeDashboard /> : <Navigate to="/login" replace />
+  const role = sessionStorage.getItem('authRole')
+  return role === 'employee' ? <EmployeeDashboard /> : <Navigate to="/login" replace />
 }
 
 function ProtectedAdmin() {
-  // Reuses the same employee login/session flag as the Admin Portal, since
-  // there is only one login endpoint and one credential pair in this build
-  // (server/server.js POST /api/login). A separate admin role/credential
-  // would require its own backend check — noted as a follow-up.
-  const loggedIn = sessionStorage.getItem('employeeLoggedIn') === 'true'
-  return loggedIn ? <AdminDashboard /> : <Navigate to="/login" replace />
+  // Admin and Employee now authenticate against independent credential
+  // pairs (server/server.js POST /api/login, role-aware). The role
+  // returned at login time is stored in sessionStorage and checked here
+  // so an employee session cannot be used to view the Admin Console.
+  const role = sessionStorage.getItem('authRole')
+  return role === 'admin' ? <AdminDashboard /> : <Navigate to="/login" replace />
 }
 
 function App() {

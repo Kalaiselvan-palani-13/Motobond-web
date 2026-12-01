@@ -280,6 +280,28 @@
   font-weight: 600;
 }
 
+.mb-logout-button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid #e9d4c0;
+  border-radius: 8px;
+  background: #fff6ec;
+  color: #c0652b;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.mb-logout-button:hover {
+  background: #f3a35a;
+  border-color: #f3a35a;
+  color: #ffffff;
+}
+
 .mb-menu-button {
   display: none;
   border: 0;
@@ -1467,6 +1489,12 @@
     inset: 0;
     z-index: 25;
     background: #101d2c88;
+    animation: mb-overlay-fade-in 0.2s ease both;
+  }
+
+  @keyframes mb-overlay-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 
   .mb-close-sidebar,
@@ -3496,6 +3524,20 @@
 
   .mb-stock-chart-card {
     border-radius: 16px;
+  }
+
+  .mb-top-user span {
+    display: none;
+  }
+
+  .mb-logout-button span {
+    display: none;
+  }
+
+  .mb-logout-button {
+    padding: 0;
+    width: 36px;
+    justify-content: center;
   }
 }
 

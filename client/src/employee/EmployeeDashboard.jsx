@@ -1,12 +1,14 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import {
   LayoutDashboard, Package, PackagePlus, Scissors, History,
   Archive, Search, Bell, Menu, X, ArrowUpRight, AlertTriangle,
   Boxes, Ruler, ChevronRight, Plus, Activity, Warehouse,
-  CheckCircle2
+  CheckCircle2, LogOut
 } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
+import AnimatedCounter from '../components/AnimatedCounter'
 import './EmployeeDashboard.css'
 
 const API_URL = `${(
@@ -30,7 +32,7 @@ const navItems = [
   { id: 'Archived Records', icon: Archive }
 ]
 
-function StatCard({ icon: Icon, label, value, note }) {
+function StatCard({ icon: Icon, label, value, note, numericValue, suffix = '' }) {
   return (
     <motion.div
       className="mb-stat-card"
@@ -43,13 +45,18 @@ function StatCard({ icon: Icon, label, value, note }) {
         </div>
         <span>{label}</span>
       </div>
-      <div className="mb-stat-value">{value}</div>
+      <div className="mb-stat-value">
+        {numericValue !== undefined
+          ? <AnimatedCounter value={numericValue} suffix={suffix} />
+          : value}
+      </div>
       <div className="mb-stat-note">{note}</div>
     </motion.div>
   )
 }
 
 export default function EmployeeDashboard() {
+  const navigate = useNavigate()
   const [activePage, setActivePage] = useState('Overview')
   const [rolls, setRolls] = useState([])
   const [history, setHistory] = useState([])
@@ -62,6 +69,12 @@ export default function EmployeeDashboard() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [notice, setNotice] = useState('')
   const [loading, setLoading] = useState(true)
+
+  function handleLogout() {
+    sessionStorage.removeItem('authRole')
+    sessionStorage.removeItem('authUsername')
+    navigate('/login', { replace: true })
+  }
 
   const [stockForm, setStockForm] = useState({
     productId: products[0].id,
@@ -755,7 +768,7 @@ export default function EmployeeDashboard() {
             <StatCard
               icon={Boxes}
               label="Total Rolls"
-              value={totalRolls.toLocaleString()}
+              numericValue={totalRolls}
               note="Across all products"
             />
           </div>
@@ -764,7 +777,7 @@ export default function EmployeeDashboard() {
             <StatCard
               icon={CheckCircle2}
               label="Available Rolls"
-              value={availableRolls.toLocaleString()}
+              numericValue={availableRolls}
               note="Ready for use"
             />
           </div>
@@ -773,7 +786,8 @@ export default function EmployeeDashboard() {
             <StatCard
               icon={Ruler}
               label="Remaining Length"
-              value={`${totalLength.toLocaleString()} m`}
+              numericValue={totalLength}
+              suffix=" m"
               note="Total tape length"
             />
           </div>
@@ -782,8 +796,8 @@ export default function EmployeeDashboard() {
             <StatCard
               icon={AlertTriangle}
               label="Low / Damaged"
-              value={lowRolls + damagedRolls}
-              note={`${lowRolls} low stock · ${damagedRolls} damaged`}
+              numericValue={lowRolls + damagedRolls}
+              note={`${lowRolls} low stock, ${damagedRolls} damaged`}
             />
           </div>
         </div>
@@ -1578,6 +1592,11 @@ export default function EmployeeDashboard() {
               <div className="mb-avatar">E</div>
               <span>Employee</span>
             </div>
+
+            <button className="mb-logout-button" onClick={handleLogout} title="Log out">
+              <LogOut size={17} />
+              <span>Logout</span>
+            </button>
           </div>
         </header>
 
@@ -1587,7 +1606,17 @@ export default function EmployeeDashboard() {
               Loading inventory from database...
             </div>
           ) : (
-            pageContent[activePage]?.()
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activePage}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.22, ease: 'easeOut' }}
+              >
+                {pageContent[activePage]?.()}
+              </motion.div>
+            </AnimatePresence>
           )}
 
           <footer className="mb-footer">
@@ -1597,16 +1626,20 @@ export default function EmployeeDashboard() {
         </div>
       </main>
 
-      {notice && (
-        <motion.div
-          className="mb-toast"
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-        >
-          <CheckCircle2 size={18} />
-          {notice}
-        </motion.div>
-      )}
+      <AnimatePresence>
+        {notice && (
+          <motion.div
+            className="mb-toast"
+            initial={{ opacity: 0, y: 15, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 10, scale: 0.96 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+          >
+            <CheckCircle2 size={18} />
+            {notice}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }

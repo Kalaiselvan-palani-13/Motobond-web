@@ -65,17 +65,33 @@ app.get("/api/health", (req, res) => {
   res.json({ status: "ok" });
 });
 
-// Employee login
+// Role-aware login. Accepts an optional "role" field ("admin" or
+// "employee", defaults to "employee") and checks the username/password
+// against the credential pair configured for that role. This keeps the
+// Admin Console and Employee Portal independently secured instead of
+// sharing one credential pair.
 app.post("/api/login", (req, res) => {
-  const { username, password } = req.body;
+  const { username, password, role } = req.body;
+  const normalizedRole = role === "admin" ? "admin" : "employee";
+
+  const expectedUsername = normalizedRole === "admin"
+    ? process.env.ADMIN_USERNAME
+    : process.env.EMPLOYEE_USERNAME;
+
+  const expectedPassword = normalizedRole === "admin"
+    ? process.env.ADMIN_PASSWORD
+    : process.env.EMPLOYEE_PASSWORD;
 
   if (
-    username === process.env.EMPLOYEE_USERNAME &&
-    password === process.env.EMPLOYEE_PASSWORD
+    expectedUsername &&
+    expectedPassword &&
+    username === expectedUsername &&
+    password === expectedPassword
   ) {
     return res.json({
       success: true,
-      message: "Login successful"
+      message: "Login successful",
+      role: normalizedRole
     });
   }
 

@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import {
   LayoutDashboard, Boxes, Package, Warehouse, History, Users,
   AlertTriangle, CheckCircle2, Ruler, Menu, X, ChevronRight,
-  Bell, Activity, Search
+  Bell, Activity, Search, LogOut
 } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
+import AnimatedCounter from '../components/AnimatedCounter'
 import '../employee/EmployeeDashboard.css'
 import './AdminDashboard.css'
 
@@ -20,14 +22,18 @@ const navItems = [
   { id: 'History', icon: History }
 ]
 
-function StatCard({ icon: Icon, label, value, note }) {
+function StatCard({ icon: Icon, label, value, note, numericValue, suffix = '' }) {
   return (
     <motion.div className="mb-stat-card" whileHover={{ y: -3 }} transition={{ duration: 0.2 }}>
       <div className="mb-stat-card-header">
         <div className="mb-stat-icon"><Icon size={25} strokeWidth={2} /></div>
         <span>{label}</span>
       </div>
-      <div className="mb-stat-value">{value}</div>
+      <div className="mb-stat-value">
+        {numericValue !== undefined
+          ? <AnimatedCounter value={numericValue} suffix={suffix} />
+          : value}
+      </div>
       <div className="mb-stat-note">{note}</div>
     </motion.div>
   )
@@ -38,12 +44,19 @@ function StatCard({ icon: Icon, label, value, note }) {
 // "Products" and "Vendors" are derived client-side by grouping the roll
 // records that already carry productId/productName/sku/vendor fields.
 export default function AdminDashboard() {
+  const navigate = useNavigate()
   const [activePage, setActivePage] = useState('Overview')
   const [rolls, setRolls] = useState([])
   const [history, setHistory] = useState([])
   const [loading, setLoading] = useState(true)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [search, setSearch] = useState('')
+
+  function handleLogout() {
+    sessionStorage.removeItem('authRole')
+    sessionStorage.removeItem('authUsername')
+    navigate('/login', { replace: true })
+  }
 
   // useCallback keeps loadData a stable reference across renders so the
   // mount effect below can safely declare it as a dependency (satisfies
@@ -162,16 +175,16 @@ export default function AdminDashboard() {
 
         <div className="mb-stats-grid mb-modern-stats">
           <div className="mb-modern-stat blue">
-            <StatCard icon={Boxes} label="Total Rolls" value={totals.totalRolls.toLocaleString()} note="Across all products" />
+            <StatCard icon={Boxes} label="Total Rolls" numericValue={totals.totalRolls} note="Across all products" />
           </div>
           <div className="mb-modern-stat teal">
-            <StatCard icon={Package} label="Products" value={products.length.toLocaleString()} note="Distinct catalogue items" />
+            <StatCard icon={Package} label="Products" numericValue={products.length} note="Distinct catalogue items" />
           </div>
           <div className="mb-modern-stat orange">
-            <StatCard icon={Ruler} label="Remaining Length" value={`${Math.round(totals.totalLength).toLocaleString()} m`} note="Total tape in stock" />
+            <StatCard icon={Ruler} label="Remaining Length" numericValue={Math.round(totals.totalLength)} suffix=" m" note="Total tape in stock" />
           </div>
           <div className="mb-modern-stat purple">
-            <StatCard icon={AlertTriangle} label="Needs Attention" value={totals.lowStock + totals.damaged} note={`${totals.lowStock} low stock \u00b7 ${totals.damaged} damaged`} />
+            <StatCard icon={AlertTriangle} label="Needs Attention" numericValue={totals.lowStock + totals.damaged} note={`${totals.lowStock} low stock, ${totals.damaged} damaged`} />
           </div>
         </div>
 
@@ -187,7 +200,7 @@ export default function AdminDashboard() {
             <div className="mb-admin-vendor-card" key={v.vendor}>
               <Users size={20} />
               <strong>{v.vendor}</strong>
-              <span>{v.rollCount} rolls · {v.productCount} products</span>
+              <span>{v.rollCount} rolls, {v.productCount} products</span>
             </div>
           ))}
           {vendors.length === 0 && <div className="mb-empty">No vendor data yet.</div>}
@@ -371,11 +384,29 @@ export default function AdminDashboard() {
             <span className="mb-live"><i />System active</span>
             <button className="mb-bell" title="Notifications"><Bell size={19} /><i /></button>
             <div className="mb-top-user"><div className="mb-avatar">A</div><span>Admin</span></div>
+            <button className="mb-logout-button" onClick={handleLogout} title="Log out">
+              <LogOut size={17} />
+              <span>Logout</span>
+            </button>
           </div>
         </header>
 
         <div className="mb-content">
-          {loading ? <div className="mb-empty">Loading inventory from database...</div> : pageContent[activePage]?.()}
+          {loading ? (
+            <div className="mb-empty">Loading inventory from database...</div>
+          ) : (
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activePage}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.22, ease: 'easeOut' }}
+              >
+                {pageContent[activePage]?.()}
+              </motion.div>
+            </AnimatePresence>
+          )}
           <footer className="mb-footer">
             <span>© 2026 Motobond Industries</span>
             <span>Admin Console</span>
