@@ -3982,4 +3982,22 @@
   .archived-records-page .mb-archive-status-cell {
     grid-column: auto;
   }
+}/* MOBILE FIX: let inventory roll boxes grow with their content */
+@media (max-width: 900px) {
+  .mb-dashboard:has(.mb-roll-table-head):not(.mb-overview-bg) .mb-roll-list .mb-roll-row {
+    height: auto !important;
+    min-height: 76px !important;
+    row-gap: 12px !important;
+    padding: 14px !important;
+  }
+
+  .mb-dashboard:has(.mb-roll-table-head):not(.mb-overview-bg) .mb-roll-list .mb-roll-row .mb-roll-product,
+  .mb-dashboard:has(.mb-roll-table-head):not(.mb-overview-bg) .mb-roll-list .mb-roll-row .mb-roll-product strong {
+    overflow: visible;
+    white-space: normal;
+  }
+
+  .mb-dashboard:has(.mb-roll-table-head):not(.mb-overview-bg) .mb-roll-list .mb-roll-row .mb-roll-length strong {
+    white-space: normal;
+  }
 }
