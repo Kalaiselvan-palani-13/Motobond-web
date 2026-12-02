@@ -7,6 +7,11 @@ import {
   Boxes, Ruler, ChevronRight, Plus, Activity, Warehouse,
   CheckCircle2, LogOut
 } from 'lucide-react'
+import addStockBg from '../../resources/addstock.png'
+import tapeCutBg from '../../resources/tapecut.png'
+import stockHistoryBg from '../../resources/stockhis.png'
+import damagedStockBg from '../../resources/damstock.png'
+import archivedRecordsBg from '../../resources/arch.png'
 import { motion, AnimatePresence } from 'framer-motion'
 import AnimatedCounter from '../components/AnimatedCounter'
 import './EmployeeDashboard.css'
@@ -1026,7 +1031,12 @@ export default function EmployeeDashboard() {
   // Add Stock page
   function AddStockPage() {
     return (
-      <div className="mb-form-page">
+      <div
+        className="mb-form-page mb-image-page add-stock-page"
+        style={{
+          backgroundImage: `linear-gradient(rgba(8, 20, 38, 0.62), rgba(8, 20, 38, 0.68)), url(${addStockBg})`
+        }}
+      >
         <div className="mb-page-heading">
           <div>
             <span className="mb-eyebrow">INVENTORY ENTRY</span>
@@ -1144,89 +1154,97 @@ export default function EmployeeDashboard() {
     )
   }
 
-  // Tape Cutting page
-  function CuttingPage() {
-    return (
-      <div className="mb-form-page">
-        <div className="mb-page-heading">
-          <div>
-            <span className="mb-eyebrow">MATERIAL ISSUE</span>
-            <h2>Tape Cutting</h2>
-            <p>Record tape usage against an individual roll.</p>
-          </div>
+function CuttingPage() {
+  return (
+    <div
+      className="mb-form-page mb-image-page tape-cutting-page"
+      style={{
+        backgroundImage: `linear-gradient(rgba(8, 20, 38, 0.55), rgba(8, 20, 38, 0.65)), url(${tapeCutBg})`
+      }}
+    >
+      <div className="mb-page-heading">
+        <div>
+          <span className="mb-eyebrow">MATERIAL ISSUE</span>
+          <h2>Tape Cutting</h2>
+          <p>Record tape usage against an individual roll.</p>
+        </div>
+      </div>
+
+      <form className="mb-form-card" onSubmit={cutTape}>
+        <h3>
+          <Scissors size={20} />
+          Cutting details
+        </h3>
+
+        <div className="mb-form-grid">
+          <label className="mb-full-field">
+            Select roll
+            <select
+              id="cutRollId"
+              name="rollId"
+              value={cutForm.rollId}
+              onChange={e =>
+                setCutForm({
+                  ...cutForm,
+                  rollId: e.target.value
+                })
+              }
+              required
+            >
+              <option value="">Choose a roll</option>
+              {rolls
+                .filter(r =>
+                  r.status === 'Available' ||
+                  r.status === 'Low Stock'
+                )
+                .map(r => (
+                  <option key={r.rollId} value={r.rollId}>
+                    {r.rollId} — {r.remainingLength} m remaining
+                  </option>
+                ))}
+            </select>
+          </label>
+
+          <label>
+            Cut length (metres)
+            <input
+              id="cutLength"
+              name="cutLength"
+              type="number"
+              min="0.01"
+              step="0.01"
+              value={cutForm.length}
+              onChange={e =>
+                setCutForm({
+                  ...cutForm,
+                  length: e.target.value
+                })
+              }
+              required
+            />
+          </label>
         </div>
 
-        <form className="mb-form-card" onSubmit={cutTape}>
-          <h3>
-            <Scissors size={20} />
-            Cutting details
-          </h3>
-
-          <div className="mb-form-grid">
-            <label className="mb-full-field">
-              Select roll
-              <select
-                id="cutRollId"
-                name="rollId"
-                value={cutForm.rollId}
-                onChange={e =>
-                  setCutForm({
-                    ...cutForm,
-                    rollId: e.target.value
-                  })
-                }
-                required
-              >
-                <option value="">Choose a roll</option>
-
-                {rolls
-                  .filter(r =>
-                    r.status === 'Available' ||
-                    r.status === 'Low Stock'
-                  )
-                  .map(r => (
-                    <option key={r.rollId} value={r.rollId}>
-                      {r.rollId} — {r.remainingLength} m remaining
-                    </option>
-                  ))}
-              </select>
-            </label>
-
-            <label>
-              Cut length (metres)
-              <input
-                id="cutLength"
-                name="cutLength"
-                type="number"
-                min="0.01"
-                step="0.01"
-                value={cutForm.length}
-                onChange={e =>
-                  setCutForm({
-                    ...cutForm,
-                    length: e.target.value
-                  })
-                }
-                required
-              />
-            </label>
-          </div>
-
-          <button className="mb-primary-button" type="submit">
-            <Scissors size={17} />
-            Record tape cutting
-          </button>
-        </form>
-      </div>
-    )
-  }
+        <button className="mb-primary-button" type="submit">
+          <Scissors size={17} />
+          Record tape cutting
+        </button>
+      </form>
+    </div>
+  )
+}
 
   // Damaged Stock page
   function DamagedPage() {
     const damaged = rolls.filter(r => r.status === 'Damaged')
 
     return (
-      <>
+      <div
+        className="mb-image-page damaged-stock-page"
+        style={{
+          backgroundImage: `linear-gradient(rgba(8, 20, 38, 0.62), rgba(8, 20, 38, 0.68)), url(${damagedStockBg})`
+        }}
+      >
         <div className="mb-page-heading">
           <div>
             <span className="mb-eyebrow">QUALITY CONTROL</span>
@@ -1254,7 +1272,7 @@ export default function EmployeeDashboard() {
         </div>
 
         <RollListDamaged />
-      </>
+      </div>
     )
   }
 
@@ -1319,23 +1337,54 @@ export default function EmployeeDashboard() {
   // Stock History page
   function HistoryPage() {
     return (
-      <>
-        <div className="mb-page-heading">
+      <motion.div
+        className="mb-history-page mb-image-page"
+        style={{
+          backgroundImage: `linear-gradient(rgba(8, 20, 38, 0.62), rgba(8, 20, 38, 0.68)), url(${stockHistoryBg})`
+        }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.35 }}
+      >
+        <motion.div
+          className="mb-page-heading mb-history-heading"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: 'easeOut' }}
+        >
           <div>
             <span className="mb-eyebrow">AUDIT TRAIL</span>
             <h2>Stock History</h2>
             <p>Recent inventory actions and stock movements.</p>
           </div>
-        </div>
+          <div className="mb-history-signal" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+            <span />
+            <span />
+          </div>
+        </motion.div>
 
-        <div className="mb-history-list">
-          {history.map(item => (
-            <div className="mb-history-item" key={item._id || item.id}>
+        <motion.div
+          className="mb-history-list"
+          initial={{ opacity: 0, y: 18, scale: 0.99 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.5, delay: 0.12, ease: 'easeOut' }}
+        >
+          {history.map((item, index) => (
+            <motion.div
+              className="mb-history-item"
+              key={item._id || item.id}
+              initial={{ opacity: 0, x: -18 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.35, delay: 0.16 + index * 0.07 }}
+            >
               <div className="mb-history-icon">
                 <Activity size={18} />
               </div>
 
-              <div>
+              <div className="mb-history-copy">
                 <strong>{item.action}</strong>
                 <p>{item.details}</p>
                 <small>
@@ -1344,7 +1393,8 @@ export default function EmployeeDashboard() {
                     : item.date}
                 </small>
               </div>
-            </div>
+              <span className="mb-history-arrow" aria-hidden="true">↗</span>
+            </motion.div>
           ))}
 
           {history.length === 0 && (
@@ -1352,8 +1402,8 @@ export default function EmployeeDashboard() {
               No stock activity recorded yet. Your inventory actions will appear here.
             </div>
           )}
-        </div>
-      </>
+        </motion.div>
+      </motion.div>
     )
   }
 
@@ -1372,7 +1422,23 @@ export default function EmployeeDashboard() {
     )
 
     return (
-      <div>
+      <div
+        className="mb-image-page archived-records-page"
+        style={{
+          backgroundImage: `linear-gradient(rgba(8, 20, 38, 0.62), rgba(8, 20, 38, 0.68)), url(${archivedRecordsBg})`
+        }}
+      >
+        <div className="mb-page-heading mb-archive-heading">
+          <div>
+            <span className="mb-eyebrow">RECORDS VAULT</span>
+            <h2>Archived Records</h2>
+            <p>Review stored rolls and restore them to active inventory when needed.</p>
+          </div>
+          <div className="mb-archive-title-mark" aria-hidden="true">
+            <Archive size={34} strokeWidth={1.5} />
+          </div>
+        </div>
+
         <div className="mb-archive-toolbar">
           <label>
             <input
@@ -1409,7 +1475,7 @@ export default function EmployeeDashboard() {
 
         <div className="mb-roll-list">
           {list.map(roll => (
-            <div className="mb-roll-row" key={roll.rollId}>
+            <div className="mb-roll-row mb-archive-row" key={roll.rollId}>
               <input
                 type="checkbox"
                 checked={selectedRolls.includes(roll.rollId)}
@@ -1422,22 +1488,26 @@ export default function EmployeeDashboard() {
                 }}
               />
 
-              <div>
+              <div className="mb-archive-cell">
+                <span>Roll ID</span>
                 <strong>{roll.rollId}</strong>
                 <small>{roll.sku}</small>
               </div>
 
-              <div>
+              <div className="mb-archive-cell">
+                <span>Product</span>
                 <strong>{roll.productName}</strong>
                 <small>{roll.productId}</small>
               </div>
 
-              <div>
+              <div className="mb-archive-cell">
+                <span>Remaining</span>
                 <strong>{roll.remainingLength} m</strong>
                 <small>Original: {roll.originalLength} m</small>
               </div>
 
-              <div>
+              <div className="mb-archive-cell mb-archive-status-cell">
+                <span>Status</span>
                 <Status status={roll.status} />
               </div>
             </div>

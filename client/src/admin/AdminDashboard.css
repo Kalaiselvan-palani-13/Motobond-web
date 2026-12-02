@@ -97,3 +97,752 @@
     text-align: left;
   }
 }
+
+/* ADMIN PRODUCTS PAGE */
+.mb-admin-products-page {
+  position: relative;
+  min-height: calc(100vh - 150px);
+  isolation: isolate;
+  padding: 4px 0 18px;
+}
+
+.mb-admin-products-page::before,
+.mb-admin-products-page::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.mb-admin-products-page::before {
+  width: 360px;
+  height: 360px;
+  top: -100px;
+  right: -130px;
+  border: 1px solid rgba(31, 111, 178, 0.12);
+  box-shadow: 0 0 0 28px rgba(31, 111, 178, 0.04), 0 0 0 58px rgba(31, 111, 178, 0.025);
+  animation: admin-products-orbit 16s linear infinite;
+}
+
+.mb-admin-products-page::after {
+  width: 210px;
+  height: 210px;
+  left: -100px;
+  bottom: 20px;
+  background: radial-gradient(circle, rgba(21, 155, 137, 0.12), transparent 68%);
+  animation: admin-products-glow 7s ease-in-out infinite alternate;
+}
+
+@keyframes admin-products-orbit {
+  from { transform: rotate(0deg) translateX(7px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(7px) rotate(-360deg); }
+}
+
+@keyframes admin-products-glow {
+  from { opacity: 0.45; transform: translate3d(0, 8px, 0) scale(0.92); }
+  to { opacity: 1; transform: translate3d(18px, -10px, 0) scale(1.08); }
+}
+
+.mb-admin-products-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  overflow: hidden;
+  margin-bottom: 18px;
+  padding: 25px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 18px;
+  background:
+    linear-gradient(115deg, rgba(10, 37, 62, 0.97), rgba(23, 90, 111, 0.88)),
+    radial-gradient(circle at 90% 20%, rgba(255, 191, 87, 0.3), transparent 18rem);
+  box-shadow: 0 16px 34px rgba(15, 39, 65, 0.15);
+}
+
+.mb-admin-products-hero::after {
+  content: '';
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  top: -155px;
+  right: 90px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  box-shadow: 0 0 0 26px rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+}
+
+.mb-admin-products-hero h2 {
+  position: relative;
+  z-index: 1;
+  margin: 7px 0 0;
+  color: #ffffff;
+  font: 800 clamp(27px, 3vw, 38px) Manrope;
+  letter-spacing: -1px;
+}
+
+.mb-admin-products-hero p {
+  position: relative;
+  z-index: 1;
+  max-width: 540px;
+  margin: 8px 0 0;
+  color: #c9ddeb;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.mb-admin-products-hero .mb-eyebrow {
+  position: relative;
+  z-index: 1;
+  color: #ffd27e;
+}
+
+.mb-admin-products-count {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 94px;
+  min-height: 82px;
+  padding: 12px;
+  border: 1px solid rgba(255, 210, 126, 0.35);
+  border-radius: 15px;
+  background: rgba(255, 210, 126, 0.12);
+  color: #ffffff;
+}
+
+.mb-admin-products-count strong {
+  font: 800 28px Manrope;
+  line-height: 1;
+}
+
+.mb-admin-products-count span {
+  margin-top: 6px;
+  color: #ffd27e;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.mb-admin-products-page .mb-filter-bar {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 18px;
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.mb-admin-products-grid {
+  position: relative;
+  z-index: 1;
+  margin-top: 0 !important;
+}
+
+.mb-admin-products-grid .mb-product-card {
+  animation: admin-product-card-ready 0.6s ease both;
+}
+
+@keyframes admin-product-card-ready {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.mb-admin-products-grid .mb-product-card:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.mb-admin-products-grid .mb-product-card:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.mb-admin-products-grid .mb-product-card:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+.mb-admin-products-grid .mb-product-card::before {
+  height: 5px;
+  background: linear-gradient(90deg, #1f6fb2, #159b89, #ed9a35);
+}
+
+.mb-admin-products-grid .mb-product-card:hover {
+  transform: translateY(-6px);
+}
+
+@media (max-width: 620px) {
+  .mb-admin-products-hero {
+    align-items: flex-start;
+    padding: 22px 20px;
+  }
+
+  .mb-admin-products-count {
+    min-width: 76px;
+    min-height: 68px;
+  }
+
+  .mb-admin-products-count strong {
+    font-size: 23px;
+  }
+
+  .mb-admin-products-hero p {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mb-admin-products-page::before,
+  .mb-admin-products-page::after,
+  .mb-admin-products-grid .mb-product-card {
+    animation: none !important;
+  }
+}
+
+/* SHARED ADMIN REFERENCE-STYLE HERO (dash.png / stdash.png / vendash.png) */
+.mb-admin-reference-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  overflow: hidden;
+  margin-bottom: 18px;
+  padding: 25px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 18px;
+  box-shadow: 0 16px 34px rgba(15, 39, 65, 0.15);
+}
+
+.mb-admin-reference-hero::after {
+  content: '';
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  top: -155px;
+  right: 90px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  box-shadow: 0 0 0 26px rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+}
+
+.mb-admin-reference-hero h2 {
+  position: relative;
+  z-index: 1;
+  margin: 7px 0 0;
+  color: #ffffff;
+  font: 800 clamp(27px, 3vw, 38px) Manrope;
+  letter-spacing: -1px;
+}
+
+.mb-admin-reference-hero p {
+  position: relative;
+  z-index: 1;
+  max-width: 540px;
+  margin: 8px 0 0;
+  color: #c9ddeb;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.mb-admin-reference-hero .mb-eyebrow {
+  position: relative;
+  z-index: 1;
+  color: #ffd27e;
+}
+
+.mb-admin-reference-stat {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 110px;
+  min-height: 82px;
+  padding: 12px;
+  border: 1px solid rgba(255, 210, 126, 0.35);
+  border-radius: 15px;
+  background: rgba(255, 210, 126, 0.12);
+  color: #ffffff;
+  text-align: center;
+}
+
+.mb-admin-reference-stat strong {
+  font: 800 28px Manrope;
+  line-height: 1;
+}
+
+.mb-admin-reference-stat span {
+  margin-top: 6px;
+  color: #ffd27e;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 620px) {
+  .mb-admin-reference-hero {
+    align-items: flex-start;
+    padding: 22px 20px;
+  }
+
+  .mb-admin-reference-stat {
+    min-width: 90px;
+    min-height: 68px;
+  }
+
+  .mb-admin-reference-stat strong {
+    font-size: 23px;
+  }
+
+  .mb-admin-reference-hero p {
+    font-size: 12px;
+  }
+}
+
+/* LOW STOCK — dash.png reference: urgent amber warning console */
+.mb-admin-low-stock-page {
+  position: relative;
+}
+
+.mb-admin-low-stock-hero {
+  background:
+    linear-gradient(115deg, rgba(74, 32, 10, 0.97), rgba(150, 83, 15, 0.82)),
+    radial-gradient(circle at 90% 20%, rgba(255, 170, 60, 0.35), transparent 18rem);
+}
+
+.mb-admin-low-stock-hero .mb-admin-reference-stat {
+  border-color: rgba(255, 154, 60, 0.4);
+  background: rgba(255, 154, 60, 0.16);
+}
+
+.mb-admin-low-stock-hero .mb-admin-reference-stat span {
+  color: #ffcf8a;
+}
+
+/* Performance note: this list sits above a large, photographic page
+   background. backdrop-filter forces the browser to resample everything
+   behind the element on every scroll frame, which is expensive at this
+   size — disabling it here (the dark overlay already baked into the
+   page background keeps the list readable without it) removes the main
+   source of scroll jank on this page. */
+.mb-admin-low-stock-list {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  contain: layout paint;
+}
+
+.mb-admin-low-stock-list .mb-roll-row {
+  border-left: 4px solid #e0922b;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.mb-admin-low-stock-list .mb-roll-row:hover {
+  border-left-color: #c66c15;
+  box-shadow: 0 10px 22px rgba(224, 146, 43, 0.18);
+}
+
+/* The pulsing indicator previously animated box-shadow, which forces a
+   repaint every frame for every visible row and compounds with scroll
+   work. Animating opacity + transform instead is GPU-composited and
+   costs almost nothing, even with many rows animating at once. */
+.mb-admin-low-stock-list .mb-status.low-stock i {
+  animation: admin-low-stock-blink 1.4s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+@keyframes admin-low-stock-blink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.35); }
+}
+
+/* HISTORY — stdash.png reference: live audit timeline console */
+.mb-admin-history-page {
+  position: relative;
+}
+
+.mb-admin-history-hero {
+  background:
+    linear-gradient(115deg, rgba(10, 37, 62, 0.97), rgba(21, 94, 118, 0.84)),
+    radial-gradient(circle at 90% 20%, rgba(101, 214, 198, 0.3), transparent 18rem);
+}
+
+.mb-admin-history-pulse {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 46px;
+  padding: 0 16px;
+  border: 1px solid rgba(101, 214, 198, 0.3);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.mb-admin-history-pulse span {
+  width: 4px;
+  height: 16px;
+  border-radius: 99px;
+  background: #65d6c6;
+  animation: admin-history-signal 1.1s ease-in-out infinite;
+}
+
+.mb-admin-history-pulse span:nth-child(2) { height: 26px; animation-delay: .12s; }
+.mb-admin-history-pulse span:nth-child(3) { height: 36px; background: #ffd27e; animation-delay: .24s; }
+.mb-admin-history-pulse span:nth-child(4) { height: 22px; animation-delay: .36s; }
+.mb-admin-history-pulse span:nth-child(5) { height: 30px; animation-delay: .48s; }
+
+@keyframes admin-history-signal {
+  0%, 100% { transform: scaleY(.7); opacity: .55; }
+  50% { transform: scaleY(1.12); opacity: 1; }
+}
+
+.mb-admin-history-page .mb-history-list {
+  position: relative;
+  overflow: hidden;
+}
+
+.mb-admin-history-page .mb-history-list::before {
+  content: '';
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  left: 40px;
+  width: 1px;
+  background: linear-gradient(#65d6c6, rgba(31, 111, 178, 0.16), #ffd27e);
+  z-index: 0;
+}
+
+.mb-admin-history-page .mb-history-item {
+  position: relative;
+  z-index: 1;
+}
+
+.mb-admin-history-page .mb-history-item:hover {
+  transform: translateX(7px);
+}
+
+@media (max-width: 620px) {
+  .mb-admin-history-pulse {
+    display: none;
+  }
+}
+
+/* VENDORS — vendash.png reference: supplier directory console */
+.mb-admin-vendors-page {
+  position: relative;
+}
+
+.mb-admin-vendors-hero {
+  background:
+    linear-gradient(115deg, rgba(42, 20, 66, 0.97), rgba(88, 42, 128, 0.82)),
+    radial-gradient(circle at 90% 20%, rgba(185, 134, 237, 0.32), transparent 18rem);
+}
+
+.mb-admin-vendors-hero .mb-admin-reference-stat {
+  border-color: rgba(201, 158, 245, 0.4);
+  background: rgba(201, 158, 245, 0.16);
+}
+
+.mb-admin-vendors-hero .mb-admin-reference-stat span {
+  color: #d9bcfa;
+}
+
+.mb-admin-vendor-row {
+  position: relative;
+  overflow: hidden;
+  border-left: 4px solid #8a6fd1;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.mb-admin-vendor-row:hover {
+  transform: translateX(6px);
+  border-left-color: #6f4fc4;
+  box-shadow: 0 10px 22px rgba(138, 111, 209, 0.18);
+}
+
+.mb-admin-vendor-row-icon {
+  background: linear-gradient(145deg, #ece2ff, #d6c3fa);
+  color: #6f4fc4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mb-admin-low-stock-list .mb-status.low-stock i,
+  .mb-admin-history-pulse span,
+  .mb-admin-vendor-row,
+  .mb-admin-history-item {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ADMIN IMAGE-BACKED PAGES
+   Overview -> Motobond Global Operations Overview.png
+   Low Stock -> Motobond Industrial Warehouse Dashboard.png
+   History -> Futuristic Warehouse History Dashboard.png
+   Vendors -> Global Logistics Vendor Network.png */
+.mb-admin-image-page {
+  width: 100%;
+  min-height: calc(100vh - 150px);
+  box-sizing: border-box;
+  padding: 4px 0 18px;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  /* NOTE: background-attachment: fixed is intentionally avoided here.
+     Each admin page is rendered inside a Framer Motion <motion.div> that
+     applies a CSS transform during enter/exit transitions, and a
+     transformed ancestor forces "fixed" backgrounds to behave like
+     "scroll" inconsistently across browsers — this made the Low Stock
+     background render blank/cropped depending on scroll position. */
+  background-attachment: scroll;
+}
+
+/* Keep readable text for plain (non-hero) headings sitting directly on the photo */
+.mb-admin-image-page .mb-section-heading h2 {
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.mb-admin-image-page .mb-section-heading p {
+  color: #dce8f4;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.35);
+}
+
+.mb-admin-image-page .mb-section-heading .mb-eyebrow {
+  color: #ffd27e;
+}
+
+.mb-admin-image-page .mb-outline-button {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Overview — surfaces float above the photo with readable contrast */
+.mb-admin-overview-page .mb-admin-vendor-grid,
+.mb-admin-overview-page .mb-history-list {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 12px 30px rgba(6, 16, 30, 0.25);
+}
+
+.mb-admin-overview-page .mb-admin-vendor-card {
+  background: rgba(255, 255, 255, 0.98);
+}
+
+@media (max-width: 620px) {
+  .mb-admin-image-page {
+    background-attachment: scroll;
+  }
+}
+
+/* =========================================================
+   ADMIN CONSOLE — TYPOGRAPHY SYSTEM
+   One display face (Manrope) for every number and headline,
+   one text face (DM Sans) for everything read in sentences.
+   Applied once at the shell root so it reaches every section
+   (Overview, Products, Vendors, Low Stock, History) without
+   duplicating rules per page.
+========================================================= */
+
+.mb-admin-shell {
+  --mb-admin-display: 'Manrope', sans-serif;
+  --mb-admin-text: 'DM Sans', sans-serif;
+}
+
+/* Brand mark in the sidebar */
+.mb-admin-shell .mb-brand strong {
+  font-family: var(--mb-admin-display);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.mb-admin-shell .mb-brand small {
+  font-family: var(--mb-admin-text);
+  font-weight: 700;
+  letter-spacing: 2.6px;
+}
+
+.mb-admin-shell .mb-sidebar-label {
+  font-family: var(--mb-admin-text);
+  font-weight: 700;
+  letter-spacing: 2.2px;
+}
+
+/* Navigation items */
+.mb-admin-shell .mb-navigation button span {
+  font-family: var(--mb-admin-text);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+}
+
+.mb-admin-shell .mb-navigation button.active span {
+  font-weight: 800;
+}
+
+/* Top bar breadcrumb */
+.mb-admin-shell .mb-topbar-left strong {
+  font-family: var(--mb-admin-display);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+}
+
+/* Section and page headings, shared across every admin page */
+.mb-admin-shell .mb-section-heading h2,
+.mb-admin-shell .mb-page-heading h2,
+.mb-admin-shell .mb-admin-reference-hero h2,
+.mb-admin-shell .mb-admin-products-hero h2,
+.mb-admin-shell .mb-welcome-banner h2 {
+  font-family: var(--mb-admin-display);
+  font-weight: 800;
+  letter-spacing: -0.9px;
+  line-height: 1.12;
+}
+
+.mb-admin-shell .mb-section-heading p,
+.mb-admin-shell .mb-page-heading p,
+.mb-admin-shell .mb-admin-reference-hero p,
+.mb-admin-shell .mb-admin-products-hero p,
+.mb-admin-shell .mb-welcome-banner p {
+  font-family: var(--mb-admin-text);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.65;
+  max-width: 62ch;
+}
+
+.mb-admin-shell .mb-eyebrow {
+  font-family: var(--mb-admin-text);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 1.9px;
+}
+
+/* Large numbers get the display face and tighter tracking so they read
+   as data, not body copy — used by stat cards, hero counters and totals */
+.mb-admin-shell .mb-stat-value,
+.mb-admin-shell .mb-admin-reference-stat strong,
+.mb-admin-shell .mb-admin-products-count strong,
+.mb-admin-shell .mb-admin-vendor-row-stat strong,
+.mb-admin-shell .mb-product-quantity,
+.mb-admin-shell .mb-donut-total {
+  font-family: var(--mb-admin-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.7px;
+}
+
+.mb-admin-shell .mb-stat-card-header span,
+.mb-admin-shell .mb-admin-reference-stat span,
+.mb-admin-shell .mb-admin-products-count span,
+.mb-admin-shell .mb-admin-vendor-row-stat small,
+.mb-admin-shell .mb-stat-note {
+  font-family: var(--mb-admin-text);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+/* Product catalogue cards */
+.mb-admin-shell .mb-product-card h3 {
+  font-family: var(--mb-admin-display);
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  line-height: 1.4;
+}
+
+.mb-admin-shell .mb-product-card > p {
+  font-family: var(--mb-admin-text);
+  font-weight: 500;
+}
+
+.mb-admin-shell .mb-product-code,
+.mb-admin-shell .mb-product-details span {
+  font-family: var(--mb-admin-text);
+  font-weight: 700;
+}
+
+/* Vendor cards and rows */
+.mb-admin-shell .mb-admin-vendor-card strong,
+.mb-admin-shell .mb-admin-vendor-row strong {
+  font-family: var(--mb-admin-display);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+}
+
+.mb-admin-shell .mb-admin-vendor-card span,
+.mb-admin-shell .mb-admin-vendor-row small {
+  font-family: var(--mb-admin-text);
+  font-weight: 600;
+}
+
+/* Roll rows — shared by Low Stock and any future roll table */
+.mb-admin-shell .mb-roll-id strong,
+.mb-admin-shell .mb-roll-product strong,
+.mb-admin-shell .mb-roll-length strong {
+  font-family: var(--mb-admin-display);
+  font-weight: 800;
+  letter-spacing: -0.1px;
+}
+
+.mb-admin-shell .mb-roll-id small,
+.mb-admin-shell .mb-roll-product small,
+.mb-admin-shell .mb-roll-length small {
+  font-family: var(--mb-admin-text);
+  font-weight: 600;
+}
+
+/* History timeline entries */
+.mb-admin-shell .mb-history-item strong {
+  font-family: var(--mb-admin-display);
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: -0.15px;
+}
+
+.mb-admin-shell .mb-history-item p {
+  font-family: var(--mb-admin-text);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.mb-admin-shell .mb-history-item small {
+  font-family: var(--mb-admin-text);
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+/* Status pills */
+.mb-admin-shell .mb-status {
+  font-family: var(--mb-admin-text);
+  font-weight: 700;
+  letter-spacing: 0.15px;
+}
+
+/* Buttons keep the text face but gain a touch more weight for confidence */
+.mb-admin-shell .mb-outline-button,
+.mb-admin-shell .mb-primary-button,
+.mb-admin-shell .mb-logout-button {
+  font-family: var(--mb-admin-text);
+  font-weight: 700;
+  letter-spacing: 0.15px;
+}
+
+/* Footer */
+.mb-admin-shell .mb-footer span {
+  font-family: var(--mb-admin-text);
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}

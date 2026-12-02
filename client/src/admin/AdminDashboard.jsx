@@ -7,6 +7,10 @@ import {
 } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import AnimatedCounter from '../components/AnimatedCounter'
+import overviewBg from '../../resources/Motobond Global Operations Overview.png'
+import lowStockBg from '../../resources/Motobond Industrial Warehouse Dashboard.png'
+import historyBg from '../../resources/Futuristic Warehouse History Dashboard.png'
+import vendorsBg from '../../resources/Global Logistics Vendor Network.png'
 import '../employee/EmployeeDashboard.css'
 import './AdminDashboard.css'
 
@@ -162,7 +166,12 @@ export default function AdminDashboard() {
 
   function Overview() {
     return (
-      <>
+      <div
+        className="mb-admin-image-page mb-admin-overview-page"
+        style={{
+          backgroundImage: `linear-gradient(rgba(6, 16, 30, 0.68), rgba(6, 16, 30, 0.74)), url(${overviewBg})`
+        }}
+      >
         <div className="mb-welcome-banner">
           <div>
             <span className="mb-eyebrow">MOTOBOND INDUSTRIES · ADMIN CONSOLE</span>
@@ -226,13 +235,25 @@ export default function AdminDashboard() {
           ))}
           {history.length === 0 && <div className="mb-empty">No activity recorded yet.</div>}
         </div>
-      </>
+      </div>
     )
   }
 
   function ProductsPage() {
     return (
-      <>
+      <div className="mb-admin-products-page">
+        <div className="mb-admin-products-hero">
+          <div>
+            <span className="mb-eyebrow">CATALOGUE CONTROL</span>
+            <h2>Products</h2>
+            <p>Browse every tape product currently represented in the warehouse.</p>
+          </div>
+          <div className="mb-admin-products-count">
+            <strong>{filteredProducts.length}</strong>
+            <span>products</span>
+          </div>
+        </div>
+
         <div className="mb-filter-bar">
           <div className="mb-search">
             <Search size={18} />
@@ -241,9 +262,16 @@ export default function AdminDashboard() {
           <span className="mb-result-count">{filteredProducts.length} products</span>
         </div>
 
-        <div className="mb-product-grid" style={{ marginTop: 16 }}>
-          {filteredProducts.map(p => (
-            <motion.div className="mb-product-card" key={p.productId} whileHover={{ y: -3 }}>
+        <div className="mb-product-grid mb-admin-products-grid">
+          {filteredProducts.map((p, index) => (
+            <motion.div
+              className="mb-product-card"
+              key={p.productId}
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.42, delay: index * 0.08, ease: 'easeOut' }}
+              whileHover={{ y: -6 }}
+            >
               <div className="mb-product-card-top">
                 <div className="mb-product-icon" style={{ background: '#1f6fb220', color: '#1f6fb2' }}>
                   <Package size={23} />
@@ -265,40 +293,89 @@ export default function AdminDashboard() {
           ))}
           {filteredProducts.length === 0 && <div className="mb-empty">No products found.</div>}
         </div>
-      </>
+      </div>
     )
   }
 
   function VendorsPage() {
     return (
-      <div className="mb-admin-vendor-list">
-        {vendors.map(v => (
-          <div className="mb-admin-vendor-row" key={v.vendor}>
-            <div className="mb-admin-vendor-row-icon"><Users size={18} /></div>
-            <div>
-              <strong>{v.vendor}</strong>
-              <small>{v.productCount} distinct products supplied</small>
-            </div>
-            <div className="mb-admin-vendor-row-stat">
-              <strong>{v.rollCount}</strong>
-              <small>rolls</small>
-            </div>
-            <div className="mb-admin-vendor-row-stat">
-              <strong>{Math.round(v.length).toLocaleString()} m</strong>
-              <small>remaining</small>
-            </div>
+      <div
+        className="mb-admin-image-page mb-admin-vendors-page"
+        style={{
+          backgroundImage: `linear-gradient(rgba(6, 16, 30, 0.68), rgba(6, 16, 30, 0.74)), url(${vendorsBg})`
+        }}
+      >
+        <div className="mb-admin-reference-hero mb-admin-vendors-hero">
+          <div>
+            <span className="mb-eyebrow">SUPPLIER NETWORK</span>
+            <h2>Vendors</h2>
+            <p>Track the partners supplying tape products to the warehouse.</p>
           </div>
-        ))}
-        {vendors.length === 0 && <div className="mb-empty">No vendor data yet.</div>}
+          <div className="mb-admin-reference-stat">
+            <strong>{vendors.length}</strong>
+            <span>vendors</span>
+          </div>
+        </div>
+
+        <div className="mb-admin-vendor-list">
+          {vendors.map((v, index) => (
+            <motion.div
+              className="mb-admin-vendor-row"
+              key={v.vendor}
+              initial={{ opacity: 0, x: -18 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.4, delay: index * 0.07, ease: 'easeOut' }}
+            >
+              <div className="mb-admin-vendor-row-icon"><Users size={18} /></div>
+              <div>
+                <strong>{v.vendor}</strong>
+                <small>{v.productCount} distinct products supplied</small>
+              </div>
+              <div className="mb-admin-vendor-row-stat">
+                <strong>{v.rollCount}</strong>
+                <small>rolls</small>
+              </div>
+              <div className="mb-admin-vendor-row-stat">
+                <strong>{Math.round(v.length).toLocaleString()} m</strong>
+                <small>remaining</small>
+              </div>
+            </motion.div>
+          ))}
+          {vendors.length === 0 && <div className="mb-empty">No vendor data yet.</div>}
+        </div>
       </div>
     )
   }
 
   function LowStockPage() {
     return (
-      <div className="mb-roll-list">
-        {lowStockRolls.map(r => (
-          <div className="mb-roll-row" key={r._id || r.rollId}>
+      <div
+        className="mb-admin-image-page mb-admin-low-stock-page"
+        style={{
+          backgroundImage: `linear-gradient(rgba(6, 16, 30, 0.68), rgba(6, 16, 30, 0.74)), url(${lowStockBg})`
+        }}
+      >
+        <div className="mb-admin-reference-hero mb-admin-low-stock-hero">
+          <div>
+            <span className="mb-eyebrow">INVENTORY ALERTS</span>
+            <h2>Low Stock</h2>
+            <p>Prioritise rolls that need replenishment before production is interrupted.</p>
+          </div>
+          <div className="mb-admin-reference-stat">
+            <strong>{lowStockRolls.length}</strong>
+            <span>rolls to review</span>
+          </div>
+        </div>
+
+        <div className="mb-roll-list mb-admin-low-stock-list">
+          {lowStockRolls.map((r, index) => (
+          <motion.div
+            className="mb-roll-row"
+            key={r._id || r.rollId}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: index * 0.07, ease: 'easeOut' }}
+          >
             <div className="mb-roll-id">
               <div className="mb-roll-symbol"><Package size={18} /></div>
               <div><strong>{r.rollId}</strong><small>{r.sku}</small></div>
@@ -312,27 +389,56 @@ export default function AdminDashboard() {
             </div>
             <div><span className="mb-status low-stock"><i />Low Stock</span></div>
             <div />
-          </div>
+          </motion.div>
         ))}
-        {lowStockRolls.length === 0 && <div className="mb-empty">No rolls are currently below the minimum stock level.</div>}
+          {lowStockRolls.length === 0 && <div className="mb-empty">No rolls are currently below the minimum stock level.</div>}
+        </div>
       </div>
     )
   }
 
   function HistoryPage() {
     return (
-      <div className="mb-history-list">
-        {history.map(item => (
-          <div className="mb-history-item" key={item._id || item.id}>
+      <div
+        className="mb-admin-image-page mb-admin-history-page mb-history-page"
+        style={{
+          backgroundImage: `linear-gradient(rgba(6, 16, 30, 0.68), rgba(6, 16, 30, 0.74)), url(${historyBg})`
+        }}
+      >
+        <div className="mb-admin-reference-hero mb-admin-history-hero">
+          <div>
+            <span className="mb-eyebrow">AUDIT TRAIL</span>
+            <h2>History</h2>
+            <p>Follow every stock movement and warehouse action in one timeline.</p>
+          </div>
+          <div className="mb-admin-history-pulse" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+            <span />
+            <span />
+          </div>
+        </div>
+
+        <div className="mb-history-list">
+        {history.map((item, index) => (
+          <motion.div
+            className="mb-history-item"
+            key={item._id || item.id}
+            initial={{ opacity: 0, x: -16 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.38, delay: index * 0.06, ease: 'easeOut' }}
+          >
             <div className="mb-history-icon"><Activity size={18} /></div>
             <div>
               <strong>{item.action}</strong>
               <p>{item.details}</p>
               <small>{item.createdAt ? new Date(item.createdAt).toLocaleString() : ''}</small>
             </div>
-          </div>
+          </motion.div>
         ))}
         {history.length === 0 && <div className="mb-empty">No stock activity recorded yet.</div>}
+        </div>
       </div>
     )
   }
@@ -343,7 +449,7 @@ export default function AdminDashboard() {
   }
 
   return (
-    <div className="mb-dashboard">
+    <div className="mb-dashboard mb-admin-shell">
       {mobileOpen && <div className="mb-mobile-overlay" onClick={() => setMobileOpen(false)} />}
 
       <aside className={`mb-sidebar ${mobileOpen ? 'mb-sidebar-open' : ''}`}>

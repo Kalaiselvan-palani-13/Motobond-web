@@ -10,6 +10,7 @@ import { useState } from 'react'
 import Login from './Login'
 import EmployeeDashboard from './employee/EmployeeDashboard'
 import AdminDashboard from './admin/AdminDashboard'
+import heroReference from '../resources/motobond-square.png'
 import './App.css'
 
 const products = [
@@ -76,8 +77,34 @@ function HomePage() {
 
       <main>
         <section className="hero" id="home">
-          <div className="hero-image" />
+          <motion.div
+            className="hero-image"
+            style={{ backgroundImage: `url("${heroReference}")` }}
+            initial={{ scale: 1.08, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
+          />
           <div className="hero-overlay" />
+          <div className="hero-image-glow" aria-hidden="true" />
+
+          <motion.div
+            className="hero-visual"
+            initial={{ opacity: 0, x: 80, rotate: 5, scale: .86 }}
+            animate={{ opacity: 1, x: 0, rotate: -3, scale: 1 }}
+            transition={{ duration: 1.2, delay: .25, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <motion.div
+              className="hero-visual-frame"
+              animate={{ y: [0, -14, 0], rotate: [-3, -1, -3] }}
+              transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+            >
+              <img src={heroReference} alt="Motobond industrial adhesive application" />
+              <span className="hero-visual-shine" aria-hidden="true" />
+            </motion.div>
+            <span className="hero-visual-ring ring-one" aria-hidden="true" />
+            <span className="hero-visual-ring ring-two" aria-hidden="true" />
+            <span className="hero-visual-tag">Built for performance</span>
+          </motion.div>
 
           <div className="hero-content">
             <motion.div className="eyebrow light" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
@@ -100,6 +127,16 @@ function HomePage() {
               <a href="#about" className="button-outline">Discover Motobond</a>
             </motion.div>
           </div>
+
+          <motion.div
+            className="hero-image-caption"
+            initial={{ opacity: 0, x: 18 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, delay: 0.65 }}
+          >
+            <span className="hero-caption-line" />
+            <span>Precision in motion</span>
+          </motion.div>
 
           <div className="hero-bottom">
             <span>01 / INDUSTRIAL SOLUTIONS</span>
