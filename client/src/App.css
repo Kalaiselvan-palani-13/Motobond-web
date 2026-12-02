@@ -119,6 +119,14 @@ button {
   color: var(--orange);
 }
 
+/* Hidden on desktop: the standalone .nav-cta button already covers this
+   entry point there. It only appears inside the mobile menu drawer (see
+   the max-width: 700px rule) since .nav-cta is hidden at that width with
+   no other way to reach /login. */
+.nav-mobile-cta {
+  display: none;
+}
+
 .nav-cta,
 .button-primary,
 .button-dark {
@@ -857,6 +865,25 @@ button {
 
   .nav-cta {
     display: none;
+  }
+
+  .nav-mobile-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 6px;
+    padding: 14px 20px;
+    background: var(--orange);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+  }
+
+  .nav-mobile-cta:hover {
+    background: #df6428;
   }
 
   .hero {

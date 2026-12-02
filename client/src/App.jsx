@@ -68,6 +68,9 @@ function HomePage() {
           <a href="#products" onClick={closeMenu}>Products</a>
           <a href="#capabilities" onClick={closeMenu}>Capabilities</a>
           <a href="#contact" onClick={closeMenu}>Contact</a>
+          <Link className="nav-mobile-cta" to="/login" onClick={closeMenu}>
+            Employee / Admin Login <ArrowUpRight size={14} />
+          </Link>
         </nav>
 
         <Link className="nav-cta" to="/login">

@@ -24,3 +24,24 @@ services:
         sync: false
       - key: CLIENT_ORIGIN
         sync: false
+
+  # Static Site for the React (Vite) frontend. The "routes" rewrite below
+  # is Render's equivalent of Vercel's vercel.json rewrite: without it,
+  # a hard refresh (or any direct request) on a client-side route like
+  # /login, /employee or /admin returns a real 404 from Render, because
+  # no static file exists at that path — only index.html + React Router
+  # know how to render it. This sends every unmatched path to index.html
+  # so React Router can take over again.
+  - type: web
+    name: motobond-industries-web
+    runtime: static
+    rootDir: client
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
