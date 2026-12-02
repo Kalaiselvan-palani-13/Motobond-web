@@ -18,5 +18,9 @@ services:
         sync: false
       - key: EMPLOYEE_PASSWORD
         sync: false
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
       - key: CLIENT_ORIGIN
         sync: false
