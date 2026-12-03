@@ -1042,3 +1042,33 @@ button {
     transform: none !important;
   }
 }
+/* MOBILE FIX: hero tape image below the text, no overlap */
+@media (max-width: 700px) {
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: auto;
+    padding-bottom: 75px; /* space for the bottom strip */
+  }
+
+  .hero-content {
+    order: 1;
+    max-width: 100%;
+    padding: 60px 7% 0;
+  }
+
+  .hero-visual {
+    order: 2;
+    position: relative;
+    right: auto;
+    top: auto;
+    width: 80%;
+    max-width: 360px;
+    margin: 40px auto 30px;
+    opacity: 1;
+  }
+
+  .hero-image-caption {
+    display: none; /* the "Precision in motion" text that overlaps the heading */
+  }
+}
