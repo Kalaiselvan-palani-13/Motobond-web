@@ -74,20 +74,22 @@ app.post("/api/login", (req, res) => {
   const { username, password, role } = req.body;
   const normalizedRole = role === "admin" ? "admin" : "employee";
 
-  const expectedUsername = normalizedRole === "admin"
-    ? process.env.ADMIN_USERNAME
-    : process.env.EMPLOYEE_USERNAME;
+  // Real account first, demo account second
+  const accounts = normalizedRole === "admin"
+    ? [
+        { u: process.env.ADMIN_USERNAME, p: process.env.ADMIN_PASSWORD },
+        { u: process.env.DEMO_ADMIN_USERNAME, p: process.env.DEMO_ADMIN_PASSWORD }
+      ]
+    : [
+        { u: process.env.EMPLOYEE_USERNAME, p: process.env.EMPLOYEE_PASSWORD },
+        { u: process.env.DEMO_EMPLOYEE_USERNAME, p: process.env.DEMO_EMPLOYEE_PASSWORD }
+      ];
 
-  const expectedPassword = normalizedRole === "admin"
-    ? process.env.ADMIN_PASSWORD
-    : process.env.EMPLOYEE_PASSWORD;
+  const isValid = accounts.some(
+    (a) => a.u && a.p && username === a.u && password === a.p
+  );
 
-  if (
-    expectedUsername &&
-    expectedPassword &&
-    username === expectedUsername &&
-    password === expectedPassword
-  ) {
+  if (isValid) {
     return res.json({
       success: true,
       message: "Login successful",
@@ -100,7 +102,6 @@ app.post("/api/login", (req, res) => {
     message: "Invalid username or password"
   });
 });
-
 // Load active inventory
 app.get("/api/rolls", async (req, res) => {
   try {
