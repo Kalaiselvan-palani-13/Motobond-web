@@ -1,16 +1,20 @@
-# React + Vite
+# Motobond Industries - Inventory System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Live site: https://motobondweb-frontend.onrender.com
+(First load may take 30-60 seconds because it runs on a free server.)
 
-Currently, two official plugins are available:
+## Demo login (for review only)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Employee: demoemployee / demoemp@2005
+Admin: demoadmin / demoadmin@2005
 
-## React Compiler
+Click "Employee / Admin Login" on the home page and sign in.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
+- Add stock, cut tape, mark damaged rolls
+- Archive, restore and delete records
+- Stock history and live inventory overview
+- Separate Employee and Admin access
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Tech stack
+React, Vite, Node.js, Express, MongoDB. Deployed on Render.
